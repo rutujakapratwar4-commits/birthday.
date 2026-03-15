@@ -1,0 +1,191 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Akshat ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:Poppins;
+background: radial-gradient(circle at center,#ff4da6,#1a001a);
+height:100vh;
+overflow:hidden;
+color:white;
+}
+
+/* hearts */
+.heart{
+position:absolute;
+color:#ff99cc;
+font-size:22px;
+animation:float 8s linear infinite;
+}
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+/* main box */
+.box{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:430px;
+height:320px;
+background:rgba(255,255,255,0.08);
+border-radius:20px;
+backdrop-filter:blur(12px);
+box-shadow:0 0 40px pink;
+text-align:center;
+padding-top:20px;
+}
+
+.title{
+font-size:34px;
+font-weight:600;
+animation:blink 1.5s infinite;
+}
+@keyframes blink{
+50%{opacity:0.6;}
+}
+
+.items{
+display:flex;
+justify-content:space-around;
+margin-top:50px;
+}
+
+.item{
+cursor:pointer;
+background:rgba(255,255,255,0.1);
+padding:15px;
+border-radius:15px;
+transition:.4s;
+}
+.item:hover{
+transform:scale(1.2);
+background:pink;
+color:black;
+}
+
+/* popup */
+.popup{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+width:75%;
+height:75%;
+background:#33001a;
+border-radius:20px;
+padding:30px;
+box-shadow:0 0 50px hotpink;
+transition:.5s;
+overflow:auto;
+text-align:center;
+}
+.popup.show{
+transform:translate(-50%,-50%) scale(1);
+}
+.close{
+position:absolute;
+top:10px;
+right:20px;
+cursor:pointer;
+font-size:25px;
+}
+
+img{
+width:60%;
+border-radius:20px;
+margin:10px;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<50;i++){
+let h=document.createElement("div");
+h.innerHTML="❤";
+h.className="heart";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(5+Math.random()*5)+"s";
+document.body.appendChild(h);
+}
+</script>
+
+<div class="box">
+<div class="title">🎂 Happy Birthday My Love</div>
+
+<div class="items">
+<div class="item" onclick="openPopup('letter')">💌 Letter</div>
+<div class="item" onclick="playMusic()">🎵 Music</div>
+<div class="item" onclick="openPopup('pics')">💞 Pics</div>
+<div class="item" onclick="openPopup('wish')">🎁 Wish</div>
+</div>
+</div>
+
+<!-- WORKING AUDIO -->
+<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<!-- LETTER -->
+<div id="letter" class="popup">
+<div class="close" onclick="closePopup('letter')">✖</div>
+<h2>Happy Birthday Akshat ❤️</h2>
+<p style="font-size:20px;">
+Being with you is the most beautiful part of my life 💖<br><br>
+Your smile makes my world brighter ✨<br>
+Your love gives me strength 💕<br><br>
+I promise to stay beside you always — in every dream and every struggle.<br><br>
+I Love You Forever ❤️
+</p>
+</div>
+
+<!-- PICS -->
+<div id="pics" class="popup">
+<div class="close" onclick="closePopup('pics')">✖</div>
+<h2>Romantic Moments 💞</h2>
+
+<img src="https://source.unsplash.com/400x400/?couple,love">
+<img src="https://source.unsplash.com/401x401/?romantic,couple">
+<img src="https://source.unsplash.com/402x402/?hug,couple">
+<img src="https://source.unsplash.com/403x403/?boyfriend,girlfriend">
+
+</div>
+
+<!-- WISH -->
+<div id="wish" class="popup">
+<div class="close" onclick="closePopup('wish')">✖</div>
+<h2>Special Birthday Wish 🎂</h2>
+<p style="font-size:22px;">
+May happiness follow you everywhere 😊<br>
+May success touch your feet 🚀<br>
+May our love grow stronger everyday 💑<br><br>
+Forever Yours ❤️
+</p>
+</div>
+
+<script>
+function openPopup(id){
+document.getElementById(id).classList.add("show");
+}
+function closePopup(id){
+document.getElementById(id).classList.remove("show");
+}
+function playMusic(){
+let m=document.getElementById("music");
+m.play();
+alert("Playing Romantic Music 🎵");
+}
+</script>
+
+</body>
+</html>
+```
